@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.title}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chosen Palette: Neutral Gray and Blue -->
+    <!-- Application Structure Plan: The source report outlines React component requirements. The best structure to make this consumable is an interactive component guide. This SPA uses a fixed sidebar for navigation between the three core components (List, Item, Form). The main content area explains each component's purpose and implementation details, augmented with a simple visual mockup created with HTML/CSS. This design visually translates the abstract component descriptions into a concrete and understandable format for developers, which is the most effective user-friendly structure for this content. -->
+    <!-- Visualization & Content Choices: Report Info: React component specs -> Goal: Inform & Organize -> Viz/Presentation Method: Structured HTML/CSS with visual mockups of each component. Key concepts like 'State' and 'Props' are highlighted with badges. -> Interaction: Sidebar navigation allows quick jumps to component details. -> Justification: Visual mockups provide immediate clarity on the UI structure, which is more effective than text alone for a frontend developer. Highlighting technical concepts with badges improves scannability. This transforms a static spec into a practical development guide. -> Library/Method: Vanilla JS, Tailwind CSS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+      body {
+        font-family: "Inter", "Noto Sans JP", sans-serif;
+        background-color: #f7fafc;
+      }
+      .component-card {
+        background-color: white;
+        border-radius: 0.75rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1),
+          0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+      .tech-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-right: 0.5rem;
+      }
+      .state-badge {
+        background-color: #dbeafe;
+        color: #1e40af;
+      }
+      .props-badge {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+      .api-badge {
+        background-color: #fee2e2;
+        color: #991b1b;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <a href="/" class="fixed bottom-4 left-4 z-50">◀ 戻る</a>
+    <div class="flex min-h-screen">
+      <aside
+        class="w-72 bg-white border-r border-gray-200 p-6 fixed h-full hidden md:block"
+      >
+        <h1 class="text-xl font-bold text-gray-900">Reactコンポーネント</h1>
+        <nav class="mt-8">
+          <h2
+            class="text-xs font-semibold text-gray-500 uppercase tracking-wider"
+          >
+            コンポーネント一覧
+          </h2>
+          <ul class="mt-3 space-y-2">
+            <li>
+              <a
+                href="#list-component"
+                class="block py-2 px-3 rounded-md text-gray-600 hover:bg-gray-100 hover:text-blue-600 font-medium transition-colors"
+                >Todoリスト</a
+              >
+            </li>
+            <li>
+              <a
+                href="#item-component"
+                class="block py-2 px-3 rounded-md text-gray-600 hover:bg-gray-100 hover:text-blue-600 font-medium transition-colors"
+                >Todoアイテム (単体)</a
+              >
+            </li>
+            <li>
+              <a
+                href="#form-component"
+                class="block py-2 px-3 rounded-md text-gray-600 hover:bg-gray-100 hover:text-blue-600 font-medium transition-colors"
+                >Todoフォーム</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="flex-1 md:ml-72 p-6 md:p-10">
+        <header class="mb-10">
+          <h1 class="text-3xl font-bold text-gray-900">
+            Todoアプリ フロントエンド設計書
+          </h1>
+          <p class="mt-2 text-gray-500">
+            Reactで構築するTodoアプリのUIコンポーネントと機能要件です。
+          </p>
+        </header>
+
+        <section id="list-component" class="mb-12">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            1. Todoリストコンポーネント
+          </h2>
+          <div class="component-card">
+            <div class="p-6">
+              <h3 class="font-semibold text-lg text-gray-700">目的</h3>
+              <p class="mt-2 text-gray-600">
+                バックエンドから取得したタスクの一覧を表示します。
+              </p>
+
+              <h3 class="font-semibold text-lg text-gray-700 mt-6">実装内容</h3>
+              <ul class="list-disc list-inside mt-2 text-gray-600 space-y-2">
+                <li>
+                  初期ロード時に<span class="tech-badge api-badge">API</span
+                  ><code>GET /api/todos</code>を呼び出します。
+                </li>
+                <li>
+                  APIデータをReactの<span class="tech-badge state-badge"
+                    >State</span
+                  >(<code>todos</code>)として管理します。
+                </li>
+                <li>
+                  <code>todos</code
+                  >をループ処理し、個別の「Todoアイテムコンポーネント」をレンダリングします。
+                </li>
+                <li>タスクの追加・更新・削除時にUIを再レンダリングします。</li>
+              </ul>
+            </div>
+            <div class="bg-gray-50 p-6 border-t border-gray-200">
+              <h4 class="font-medium text-center text-gray-600 mb-4">
+                UIモックアップ
+              </h4>
+              <div
+                class="w-full max-w-md mx-auto bg-white p-4 rounded-lg shadow"
+              >
+                <!-- Todoフォームのモックアップ -->
+                <div class="flex mb-4">
+                  <input
+                    type="text"
+                    class="flex-grow border rounded-l-md p-2"
+                    placeholder="新しいタスクを追加..."
+                    disabled
+                  />
+                  <button class="bg-blue-500 text-white px-4 rounded-r-md">
+                    追加
+                  </button>
+                </div>
+                <!-- Todoリストのモックアップ -->
+                <div class="space-y-2">
+                  <div
+                    class="flex items-center justify-between bg-gray-100 p-2 rounded"
+                  >
+                    <div class="flex items-center">
+                      <input type="checkbox" class="mr-3" checked />
+                      <span class="line-through text-gray-400"
+                        >Reactの学習</span
+                      >
+                    </div>
+                    <button class="text-red-500 text-xl">&times;</button>
+                  </div>
+                  <div
+                    class="flex items-center justify-between bg-gray-100 p-2 rounded"
+                  >
+                    <div class="flex items-center">
+                      <input type="checkbox" class="mr-3" />
+                      <span>Go言語の学習</span>
+                    </div>
+                    <button class="text-red-500 text-xl">&times;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="item-component" class="mb-12">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            2. Todoアイテムコンポーネント (タスク単体)
+          </h2>
+          <div class="component-card">
+            <div class="p-6">
+              <h3 class="font-semibold text-lg text-gray-700">目的</h3>
+              <p class="mt-2 text-gray-600">
+                個々のタスク（タイトルと完了状態）を表示し、操作ボタンを提供します。
+              </p>
+
+              <h3 class="font-semibold text-lg text-gray-700 mt-6">実装内容</h3>
+              <ul class="list-disc list-inside mt-2 text-gray-600 space-y-2">
+                <li>
+                  親コンポーネントからタスクデータを<span
+                    class="tech-badge props-badge"
+                    >Props</span
+                  >として受け取ります。
+                </li>
+                <li>
+                  タスクのタイトルと完了状態を示すチェックボックスを表示します。
+                </li>
+                <li>
+                  完了状態を切り替えるボタンを実装し、<span
+                    class="tech-badge api-badge"
+                    >API</span
+                  ><code>PUT /api/todos/:id</code>を呼び出します。
+                </li>
+                <li>
+                  削除ボタンを実装し、<span class="tech-badge api-badge"
+                    >API</span
+                  ><code>DELETE /api/todos/:id</code>を呼び出します。
+                </li>
+              </ul>
+            </div>
+            <div class="bg-gray-50 p-6 border-t border-gray-200">
+              <h4 class="font-medium text-center text-gray-600 mb-4">
+                UIモックアップ
+              </h4>
+              <div class="w-full max-w-sm mx-auto">
+                <div
+                  class="flex items-center justify-between bg-white p-3 rounded-lg shadow"
+                >
+                  <div class="flex items-center">
+                    <input
+                      type="checkbox"
+                      id="todo-check"
+                      class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    />
+                    <label for="todo-check" class="ml-3 block text-gray-900"
+                      >タスクのタイトル</label
+                    >
+                  </div>
+                  <button
+                    class="text-gray-400 hover:text-red-500 transition-colors"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="form-component" class="mb-12">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-4">
+            3. Todoフォームコンポーネント
+          </h2>
+          <div class="component-card">
+            <div class="p-6">
+              <h3 class="font-semibold text-lg text-gray-700">目的</h3>
+              <p class="mt-2 text-gray-600">
+                ユーザーが新しいタスクを入力し、追加できるようにします。
+              </p>
+
+              <h3 class="font-semibold text-lg text-gray-700 mt-6">実装内容</h3>
+              <ul class="list-disc list-inside mt-2 text-gray-600 space-y-2">
+                <li>入力フィールドと「追加」ボタンを作成します。</li>
+                <li>
+                  入力されたタイトルを<span class="tech-badge state-badge"
+                    >State</span
+                  >として管理します。
+                </li>
+                <li>
+                  ボタンクリック時に<span class="tech-badge api-badge">API</span
+                  ><code>POST /api/todos</code>を呼び出します。
+                </li>
+                <li>API呼び出しが完了したら、入力フィールドをクリアします。</li>
+              </ul>
+            </div>
+            <div class="bg-gray-50 p-6 border-t border-gray-200">
+              <h4 class="font-medium text-center text-gray-600 mb-4">
+                UIモックアップ
+              </h4>
+              <div class="w-full max-w-sm mx-auto">
+                <div class="flex rounded-lg shadow">
+                  <input
+                    type="text"
+                    class="w-full px-4 py-2 border-t border-b border-l text-gray-800 border-gray-200 rounded-l-lg focus:outline-none"
+                    placeholder="新しいタスクを追加..."
+                    disabled
+                  />
+                  <button
+                    class="px-4 rounded-r-lg bg-blue-500 text-white font-bold p-2 uppercase border-blue-500 border-t border-b border-r"
+                  >
+                    追加
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

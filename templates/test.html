@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.title}}</title>
+  </head>
+  <body>
+    <h1>テスト用ページです</h1>
+    <input type="text" name="title" placeholder="新しいタスクを追加..." />
+    <input type="hidden" name="completed" value="false" />
+    <input type="button" name="add" value="追加" id="add-button" />
+    <p id="message"></p>
+
+    <script>
+      document
+        .getElementById("add-button")
+        .addEventListener("click", function () {
+          var title = document.querySelector('input[name="title"]').value;
+          var completed = (document.querySelector(
+            'input[name="completed"]'
+          ).value = "false" ? false : true);
+          var todo = { title: title, completed: completed };
+          fetch("http://localhost:8080/api/todos", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(todo),
+          })
+            .then(function (response) {
+              return response.json();
+            })
+            .then(function (data) {
+              console.log(data);
+              document.getElementById("message").innerHTML =
+                "タスクを追加しました。";
+              document.getElementsByTagName("input")[0].value = "";
+            })
+            .catch(function (error) {
+              console.error(error);
+            });
+        });
+    </script>
+  </body>
+</html>

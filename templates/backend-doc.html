@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{.title}}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chosen Palette: Slate and Sky -->
+    <!-- Application Structure Plan: The provided report is a technical API specification. The most effective interactive structure is a documentation-style single-page application. This design uses a fixed sidebar for navigating between the four API endpoints (GET, POST, PUT, DELETE). The main content area details each endpoint, including its purpose, implementation notes, and interactive sample request/response JSON payloads. This structure transforms the static text into a user-friendly, browsable tool for developers, which is the most logical way to make this specific content "consumable and explorable". -->
+    <!-- Visualization & Content Choices: Report Info: API endpoints for a Todo app. -> Goal: Inform and Organize -> Viz/Presentation Method: Structured HTML/CSS with Tailwind. Color-coded badges for HTTP methods (GET-green, POST-blue, etc.) and styled blocks for code samples improve readability. -> Interaction: Sidebar navigation for quick access to endpoints and a "copy to clipboard" feature for code snippets provide practical utility for developers. -> Justification: This approach turns a static specification into a practical, interactive reference tool, which is the most suitable format for this type of content. -> Library/Method: Vanilla JS, Tailwind CSS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+      body {
+        font-family: "Inter", "Noto Sans JP", sans-serif;
+        background-color: #f8fafc;
+      }
+      .method-badge {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        border-radius: 9999px;
+        text-transform: uppercase;
+      }
+      .method-get {
+        background-color: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #10b981;
+      }
+      .method-post {
+        background-color: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #3b82f6;
+      }
+      .method-put {
+        background-color: #fffbeb;
+        color: #92400e;
+        border: 1px solid #f59e0b;
+      }
+      .method-delete {
+        background-color: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #ef4444;
+      }
+      .code-block {
+        background-color: #1e293b;
+        color: #e2e8f0;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        font-family: "Courier New", Courier, monospace;
+        position: relative;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background-color: #475569;
+        color: #e2e8f0;
+        border: none;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: background-color 0.2s;
+      }
+      .copy-btn:hover {
+        background-color: #64748b;
+      }
+    </style>
+  </head>
+  <body class="text-slate-700">
+    <a href="/" class="fixed bottom-4 left-4 z-50">◀ 戻る</a>
+    <div class="flex min-h-screen">
+      <aside
+        class="w-64 bg-slate-50 border-r border-slate-200 p-6 fixed h-full hidden md:block"
+      >
+        <h1 class="text-xl font-bold text-slate-800">Todo API</h1>
+        <nav class="mt-8">
+          <h2
+            class="text-xs font-semibold text-slate-500 uppercase tracking-wider"
+          >
+            エンドポイント
+          </h2>
+          <ul class="mt-3 space-y-2">
+            <li>
+              <a
+                href="#get-todos"
+                class="flex items-center text-slate-600 hover:text-sky-600 font-medium transition-colors"
+              >
+                <span class="method-badge method-get mr-3">GET</span> /api/todos
+              </a>
+            </li>
+            <li>
+              <a
+                href="#post-todos"
+                class="flex items-center text-slate-600 hover:text-sky-600 font-medium transition-colors"
+              >
+                <span class="method-badge method-post mr-3">POST</span>
+                /api/todos
+              </a>
+            </li>
+            <li>
+              <a
+                href="#put-todos"
+                class="flex items-center text-slate-600 hover:text-sky-600 font-medium transition-colors"
+              >
+                <span class="method-badge method-put mr-3">PUT</span>
+                /api/todos/:id
+              </a>
+            </li>
+            <li>
+              <a
+                href="#delete-todos"
+                class="flex items-center text-slate-600 hover:text-sky-600 font-medium transition-colors"
+              >
+                <span class="method-badge method-delete mr-3">DELETE</span>
+                /api/todos/:id
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="flex-1 md:ml-64 p-6 md:p-10">
+        <header class="mb-10">
+          <h1 class="text-3xl font-bold text-slate-900">
+            Todoアプリ バックエンド APIドキュメント
+          </h1>
+          <p class="mt-2 text-slate-500">
+            Ginフレームワークを使用して構築するTodoアプリのAPIサーバーの機能要件です。
+          </p>
+        </header>
+
+        <section
+          id="get-todos"
+          class="mb-12 p-6 bg-white rounded-lg shadow-sm border border-slate-200"
+        >
+          <div class="flex items-center mb-4">
+            <span class="method-badge method-get">GET</span>
+            <h2 class="ml-3 text-2xl font-semibold text-slate-800">
+              /api/todos
+            </h2>
+          </div>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">目的</h3>
+          <p class="mt-2 text-slate-600">
+            データベースに保存されているすべてのタスクをクライアントに提供します。
+          </p>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">実装内容</h3>
+          <ul class="list-disc list-inside mt-2 text-slate-600 space-y-1">
+            <li>
+              <code>/api/todos</code>へのHTTP
+              GETリクエストを待ち受けるハンドラ関数を実装します。
+            </li>
+            <li>
+              データベース（またはダミーデータ）からタスクのリストを取得します。
+            </li>
+            <li>
+              取得したタスクのリストをJSON形式でレスポンスとして返します。
+            </li>
+          </ul>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">
+            レスポンス例 (200 OK)
+          </h3>
+          <div class="code-block mt-2">
+            <button class="copy-btn">Copy</button>
+            <pre><code class="language-json">[
+    {
+        "id": 1,
+        "title": "Reactの学習",
+        "completed": true
+    },
+    {
+        "id": 2,
+        "title": "Go言語の学習",
+        "completed": false
+    },
+    {
+        "id": 3,
+        "title": "牛乳を買う",
+        "completed": false
+    }
+]</code></pre>
+          </div>
+        </section>
+
+        <section
+          id="post-todos"
+          class="mb-12 p-6 bg-white rounded-lg shadow-sm border border-slate-200"
+        >
+          <div class="flex items-center mb-4">
+            <span class="method-badge method-post">POST</span>
+            <h2 class="ml-3 text-2xl font-semibold text-slate-800">
+              /api/todos
+            </h2>
+          </div>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">目的</h3>
+          <p class="mt-2 text-slate-600">
+            クライアントから送信された新しいタスクをデータベースに保存します。
+          </p>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">実装内容</h3>
+          <ul class="list-disc list-inside mt-2 text-slate-600 space-y-1">
+            <li>
+              <code>/api/todos</code>へのHTTP
+              POSTリクエストを待ち受けるハンドラ関数を実装します。
+            </li>
+            <li>
+              リクエストボディ内のJSONデータを、Goの<code>Todo</code>構造体にバインド（デシリアライズ）します。
+            </li>
+            <li>
+              <code>Todo</code
+              >構造体の内容をバリデーションし、問題がなければデータベースに新しいレコードとして保存します。
+            </li>
+            <li>
+              保存が完了したら、新しいタスクの情報をJSON形式でクライアントに返します。
+            </li>
+          </ul>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">
+            リクエストボディ例
+          </h3>
+          <div class="code-block mt-2">
+            <button class="copy-btn">Copy</button>
+            <pre><code class="language-json">{
+    "title": "APIドキュメントを作成する",
+    "completed": false
+}</code></pre>
+          </div>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">
+            レスポンス例 (201 Created)
+          </h3>
+          <div class="code-block mt-2">
+            <button class="copy-btn">Copy</button>
+            <pre><code class="language-json">{
+    "id": 4,
+    "title": "APIドキュメントを作成する",
+    "completed": false
+}</code></pre>
+          </div>
+        </section>
+
+        <section
+          id="put-todos"
+          class="mb-12 p-6 bg-white rounded-lg shadow-sm border border-slate-200"
+        >
+          <div class="flex items-center mb-4">
+            <span class="method-badge method-put">PUT</span>
+            <h2 class="ml-3 text-2xl font-semibold text-slate-800">
+              /api/todos/:id
+            </h2>
+          </div>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">目的</h3>
+          <p class="mt-2 text-slate-600">
+            特定のIDを持つタスクの内容（例：完了状態）を更新します。
+          </p>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">実装内容</h3>
+          <ul class="list-disc list-inside mt-2 text-slate-600 space-y-1">
+            <li>
+              <code>/api/todos/:id</code>のような動的セグメントを含むHTTP
+              PUTリクエストを待ち受けるハンドラ関数を実装します。
+            </li>
+            <li>URLパラメータからタスクのIDを取得します。</li>
+            <li>
+              リクエストボディのJSONデータを<code>Todo</code>構造体にバインドします。
+            </li>
+            <li>データベース内でIDに一致するタスクを見つけ、更新します。</li>
+            <li>更新後のタスク情報をJSON形式で返します。</li>
+          </ul>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">
+            リクエストボディ例 (ID: 2 のタスクを更新)
+          </h3>
+          <div class="code-block mt-2">
+            <button class="copy-btn">Copy</button>
+            <pre><code class="language-json">{
+    "title": "Go言語の学習を完了する",
+    "completed": true
+}</code></pre>
+          </div>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">
+            レスポンス例 (200 OK)
+          </h3>
+          <div class="code-block mt-2">
+            <button class="copy-btn">Copy</button>
+            <pre><code class="language-json">{
+    "id": 2,
+    "title": "Go言語の学習を完了する",
+    "completed": true
+}</code></pre>
+          </div>
+        </section>
+
+        <section
+          id="delete-todos"
+          class="mb-12 p-6 bg-white rounded-lg shadow-sm border border-slate-200"
+        >
+          <div class="flex items-center mb-4">
+            <span class="method-badge method-delete">DELETE</span>
+            <h2 class="ml-3 text-2xl font-semibold text-slate-800">
+              /api/todos/:id
+            </h2>
+          </div>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">目的</h3>
+          <p class="mt-2 text-slate-600">
+            特定のIDを持つタスクをデータベースから削除します。
+          </p>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">実装内容</h3>
+          <ul class="list-disc list-inside mt-2 text-slate-600 space-y-1">
+            <li>
+              <code>/api/todos/:id</code>へのHTTP
+              DELETEリクエストを待ち受けるハンドラ関数を実装します。
+            </li>
+            <li>URLパラメータからタスクのIDを取得します。</li>
+            <li>データベース内でIDに一致するタスクを削除します。</li>
+            <li>
+              削除が成功したことを示すステータスコード（例：<code
+                >204 No Content</code
+              >）でレスポンスを返します。
+            </li>
+          </ul>
+          <h3 class="text-lg font-medium text-slate-700 mt-4">
+            レスポンス例 (204 No Content)
+          </h3>
+          <p class="mt-2 text-slate-600">
+            成功した場合、レスポンスボディは空です。
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const copyButtons = document.querySelectorAll(".copy-btn");
+
+        copyButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const codeBlock = button.nextElementSibling;
+            const code = codeBlock.querySelector("code").innerText;
+
+            navigator.clipboard
+              .writeText(code)
+              .then(() => {
+                button.textContent = "Copied!";
+                setTimeout(() => {
+                  button.textContent = "Copy";
+                }, 2000);
+              })
+              .catch((err) => {
+                console.error("Failed to copy text: ", err);
+              });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
